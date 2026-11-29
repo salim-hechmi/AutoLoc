@@ -1,832 +1,579 @@
 {
   "info": {
-    "name": "AutoLoc API - CRUD Collection",
-    "description": "Collection complète pour tester les contrôleurs CRUD du projet AutoLoc (Spring Boot)",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "name": "AutoLoc - démo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Scénario de démo, à jouer dans l'ordre sur une base vide. Base URL : {{baseUrl}}"
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:8083",
-      "type": "string"
+      "value": "http://localhost:8086"
     }
   ],
   "item": [
     {
-      "name": "1. Agence",
-      "item": [
-        {
-          "name": "GET - Lister toutes les agences",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/agence",
-              "host": ["{{baseUrl}}"],
-              "path": ["agence"]
+      "name": "01 - POST /agence",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"AutoLoc Tunis\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"Av. Habib Bourguiba\",\n  \"telephone\": \"71000000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
           }
         },
-        {
-          "name": "GET - Obtenir agence par ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/agence/getById/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["agence", "getById", "1"]
-            }
-          }
+        "url": {
+          "raw": "{{baseUrl}}/agence",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agence"
+          ]
         },
-        {
-          "name": "POST - Ajouter une agence",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nom\": \"AutoLoc Sfax Centre\",\n  \"ville\": \"Sfax\",\n  \"adresse\": \"Route de Teniour Km 2, Sfax\",\n  \"telephone\": \"+216 74 123 456\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/agence",
-              "host": ["{{baseUrl}}"],
-              "path": ["agence"]
-            }
-          }
-        },
-        {
-          "name": "PUT - Modifier une agence",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idAgence\": 1,\n  \"nom\": \"AutoLoc Tunis Centre - Renommee\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"Avenue Habib Bourguiba, Tunis\",\n  \"telephone\": \"+216 71 123 456\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/agence",
-              "host": ["{{baseUrl}}"],
-              "path": ["agence"]
-            }
-          }
-        },
-        {
-          "name": "DELETE - Supprimer une agence",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/agence/delete/3",
-              "host": ["{{baseUrl}}"],
-              "path": ["agence", "delete", "3"]
-            }
-          }
-        },
-        {
-          "name": "POST - Scenario 2: Ajouter agence avec deux vehicules",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nom\": \"AutoLoc Sousse Ville\",\n  \"ville\": \"Sousse\",\n  \"adresse\": \"Boulevard 14 Janvier, Sousse\",\n  \"telephone\": \"+216 73 111 222\",\n  \"vehicules\": [\n    {\n      \"immatriculation\": \"260-TN-1122\",\n      \"marque\": \"Peugeot\",\n      \"modele\": \"208\",\n      \"categorie\": \"CITADINE\",\n      \"tarifJournalier\": 90.00,\n      \"statut\": \"DISPONIBLE\"\n    },\n    {\n      \"immatriculation\": \"261-TN-3344\",\n      \"marque\": \"Nissan\",\n      \"modele\": \"Qashqai\",\n      \"categorie\": \"SUV\",\n      \"tarifJournalier\": 200.00,\n      \"statut\": \"DISPONIBLE\"\n    }\n  ]\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/agence/ajouter-avec-vehicules",
-              "host": ["{{baseUrl}}"],
-              "path": ["agence", "ajouter-avec-vehicules"]
-            }
-          }
-        }
-      ]
+        "description": "Crée l'agence 1."
+      }
     },
     {
-      "name": "2. Client",
-      "item": [
-        {
-          "name": "GET - Lister tous les clients",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/client",
-              "host": ["{{baseUrl}}"],
-              "path": ["client"]
-            }
-          }
+      "name": "02 - GET /agence",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/agence",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agence"
+          ]
         },
-        {
-          "name": "GET - Obtenir client par ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/client/getById/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["client", "getById", "1"]
-            }
-          }
-        },
-        {
-          "name": "POST - Ajouter un client",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Bilel\",\n  \"email\": \"bilel.trabelsi@esprit.tn\",\n  \"telephone\": \"+216 22 555 666\",\n  \"numPermis\": \"TN-445566\",\n  \"dateInscription\": \"2026-10-23\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/client",
-              "host": ["{{baseUrl}}"],
-              "path": ["client"]
-            }
-          }
-        },
-        {
-          "name": "PUT - Modifier un client",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idClient\": 1,\n  \"nom\": \"Ayari\",\n  \"prenom\": \"Youssef\",\n  \"email\": \"youssef.ayari.pro@esprit.tn\",\n  \"telephone\": \"+216 98 111 222\",\n  \"numPermis\": \"TN-0897654\",\n  \"dateInscription\": \"2026-07-08\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/client",
-              "host": ["{{baseUrl}}"],
-              "path": ["client"]
-            }
-          }
-        },
-        {
-          "name": "DELETE - Supprimer un client",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/client/delete/3",
-              "host": ["{{baseUrl}}"],
-              "path": ["client", "delete", "3"]
-            }
-          }
-        }
-      ]
+        "description": "Liste des agences."
+      }
     },
     {
-      "name": "3. Contrat",
-      "item": [
-        {
-          "name": "GET - Lister tous les contrats",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/contrat",
-              "host": ["{{baseUrl}}"],
-              "path": ["contrat"]
+      "name": "03 - PUT /agence",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idAgence\": 1,\n  \"nom\": \"AutoLoc Tunis Centre\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"Av. Habib Bourguiba\",\n  \"telephone\": \"71000001\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
           }
         },
-        {
-          "name": "GET - Obtenir contrat par ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/contrat/getById/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["contrat", "getById", "1"]
-            }
-          }
+        "url": {
+          "raw": "{{baseUrl}}/agence",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agence"
+          ]
         },
-        {
-          "name": "POST - Ajouter un contrat",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"dateSignature\": \"2026-10-23\",\n  \"montantTotal\": 520.00,\n  \"valide\": true\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/contrat",
-              "host": ["{{baseUrl}}"],
-              "path": ["contrat"]
-            }
-          }
-        },
-        {
-          "name": "PUT - Modifier un contrat",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idContrat\": 1,\n  \"dateSignature\": \"2026-10-05\",\n  \"montantTotal\": 900.00,\n  \"valide\": true\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/contrat",
-              "host": ["{{baseUrl}}"],
-              "path": ["contrat"]
-            }
-          }
-        },
-        {
-          "name": "DELETE - Supprimer un contrat",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/contrat/delete/2",
-              "host": ["{{baseUrl}}"],
-              "path": ["contrat", "delete", "2"]
-            }
-          }
-        }
-      ]
+        "description": "Modification : même save(), mais avec l'id dans le corps."
+      }
     },
     {
-      "name": "4. Employe",
-      "item": [
-        {
-          "name": "GET - Lister tous les employes",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/employe",
-              "host": ["{{baseUrl}}"],
-              "path": ["employe"]
-            }
-          }
+      "name": "04 - GET /agence/getById/1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/agence/getById/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agence",
+            "getById",
+            "1"
+          ]
         },
-        {
-          "name": "GET - Obtenir employe par ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/employe/getById/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["employe", "getById", "1"]
-            }
-          }
-        },
-        {
-          "name": "POST - Ajouter un employe",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nom\": \"Khmiri\",\n  \"prenom\": \"Omar\",\n  \"role\": \"AGENT\",\n  \"agence\": {\n    \"idAgence\": 1\n  }\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/employe",
-              "host": ["{{baseUrl}}"],
-              "path": ["employe"]
-            }
-          }
-        },
-        {
-          "name": "PUT - Modifier un employe",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idEmploye\": 1,\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Karim\",\n  \"role\": \"CHEF_AGENCE\",\n  \"agence\": {\n    \"idAgence\": 1\n  }\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/employe",
-              "host": ["{{baseUrl}}"],
-              "path": ["employe"]
-            }
-          }
-        },
-        {
-          "name": "DELETE - Supprimer un employe",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/employe/delete/4",
-              "host": ["{{baseUrl}}"],
-              "path": ["employe", "delete", "4"]
-            }
-          }
-        },
-        {
-          "name": "PUT - Desaffecter un employe de son agence",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/employe/desaffecter/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["employe", "desaffecter", "1"]
-            }
-          }
-        },
-        {
-          "name": "PUT - Affecter un employe a une agence (Mutation)",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/employe/affecter/1/2",
-              "host": ["{{baseUrl}}"],
-              "path": ["employe", "affecter", "1", "2"]
-            }
-          }
-        }
-      ]
+        "description": ""
+      }
     },
     {
-      "name": "5. Equipement",
-      "item": [
-        {
-          "name": "GET - Lister tous les equipements",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/equipement",
-              "host": ["{{baseUrl}}"],
-              "path": ["equipement"]
+      "name": "05 - POST /vehicule",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"immatriculation\": \"123 TU 4567\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"208\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 80,\n  \"statut\": \"DISPONIBLE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
           }
         },
-        {
-          "name": "GET - Obtenir equipement par ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/equipement/getById/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["equipement", "getById", "1"]
-            }
-          }
+        "url": {
+          "raw": "{{baseUrl}}/vehicule",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicule"
+          ]
         },
-        {
-          "name": "POST - Ajouter un equipement",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"libelle\": \"Support Smartphone avec chargeur sans fil\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/equipement",
-              "host": ["{{baseUrl}}"],
-              "path": ["equipement"]
-            }
-          }
-        },
-        {
-          "name": "PUT - Modifier un equipement",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idEquipement\": 1,\n  \"libelle\": \"GPS Navigation HD Premium\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/equipement",
-              "host": ["{{baseUrl}}"],
-              "path": ["equipement"]
-            }
-          }
-        },
-        {
-          "name": "DELETE - Supprimer un equipement",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/equipement/delete/5",
-              "host": ["{{baseUrl}}"],
-              "path": ["equipement", "delete", "5"]
-            }
-          }
-        }
-      ]
+        "description": "Véhicule 1. Les enums s'envoient en texte."
+      }
     },
     {
-      "name": "6. Maintenance",
-      "item": [
-        {
-          "name": "GET - Lister toutes les maintenances",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/maintenance",
-              "host": ["{{baseUrl}}"],
-              "path": ["maintenance"]
+      "name": "06 - POST /agence/ajouterAgenceEtAffecterVehicules",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"AutoLoc Sousse\",\n  \"ville\": \"Sousse\",\n  \"adresse\": \"Bd du 14 Janvier\",\n  \"telephone\": \"73000000\",\n  \"vehicules\": [\n    {\n      \"immatriculation\": \"200 TU 1111\",\n      \"marque\": \"Renault\",\n      \"modele\": \"Clio\",\n      \"categorie\": \"CITADINE\",\n      \"tarifJournalier\": 70,\n      \"statut\": \"DISPONIBLE\"\n    },\n    {\n      \"immatriculation\": \"201 TU 2222\",\n      \"marque\": \"Kia\",\n      \"modele\": \"Sportage\",\n      \"categorie\": \"SUV\",\n      \"tarifJournalier\": 150,\n      \"statut\": \"DISPONIBLE\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
           }
         },
-        {
-          "name": "GET - Obtenir maintenance par ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/maintenance/getById/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["maintenance", "getById", "1"]
-            }
-          }
+        "url": {
+          "raw": "{{baseUrl}}/agence/ajouterAgenceEtAffecterVehicules",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "agence",
+            "ajouterAgenceEtAffecterVehicules"
+          ]
         },
-        {
-          "name": "POST - Ajouter une maintenance",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-10-24\",\n  \"dateFin\": \"2026-10-26\",\n  \"description\": \"Revision periodique et changement filtres\",\n  \"vehicule\": {\n    \"idVehicule\": 1\n  }\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/maintenance",
-              "host": ["{{baseUrl}}"],
-              "path": ["maintenance"]
-            }
-          }
-        },
-        {
-          "name": "PUT - Modifier une maintenance",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idMaintenance\": 1,\n  \"dateDebut\": \"2026-10-06\",\n  \"dateFin\": \"2026-10-12\",\n  \"description\": \"Vidange complete, plaquettes et disques de freins\",\n  \"vehicule\": {\n    \"idVehicule\": 3\n  }\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/maintenance",
-              "host": ["{{baseUrl}}"],
-              "path": ["maintenance"]
-            }
-          }
-        },
-        {
-          "name": "DELETE - Supprimer une maintenance",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/maintenance/delete/2",
-              "host": ["{{baseUrl}}"],
-              "path": ["maintenance", "delete", "2"]
-            }
-          }
-        }
-      ]
+        "description": "Agence 2 créée, véhicules 2 et 3 rattachés. La réponse n'affiche pas la liste (WRITE_ONLY) : faire GET /vehicule pour montrer \"agence\" remplie."
+      }
     },
     {
-      "name": "7. Paiement",
-      "item": [
-        {
-          "name": "GET - Lister tous les paiements",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/paiement",
-              "host": ["{{baseUrl}}"],
-              "path": ["paiement"]
+      "name": "07 - POST /employe",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Ben Salah\",\n  \"prenom\": \"Sami\",\n  \"role\": \"AGENT\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
           }
         },
-        {
-          "name": "GET - Obtenir paiement par ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/paiement/getById/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["paiement", "getById", "1"]
-            }
-          }
+        "url": {
+          "raw": "{{baseUrl}}/employe",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "employe"
+          ]
         },
-        {
-          "name": "POST - Ajouter un paiement",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"datePaiement\": \"2026-10-23\",\n  \"montant\": 450.00,\n  \"modePaiement\": \"CARTE_BANCAIRE\",\n  \"contrat\": {\n    \"idContrat\": 1\n  }\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/paiement",
-              "host": ["{{baseUrl}}"],
-              "path": ["paiement"]
-            }
-          }
-        },
-        {
-          "name": "PUT - Modifier un paiement",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idPaiement\": 1,\n  \"datePaiement\": \"2026-10-05\",\n  \"montant\": 880.00,\n  \"modePaiement\": \"VIREMENT\",\n  \"contrat\": {\n    \"idContrat\": 1\n  }\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/paiement",
-              "host": ["{{baseUrl}}"],
-              "path": ["paiement"]
-            }
-          }
-        },
-        {
-          "name": "DELETE - Supprimer un paiement",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/paiement/delete/2",
-              "host": ["{{baseUrl}}"],
-              "path": ["paiement", "delete", "2"]
-            }
-          }
-        }
-      ]
+        "description": "Employé 1, sans agence."
+      }
     },
     {
-      "name": "8. Reservation",
-      "item": [
-        {
-          "name": "GET - Lister toutes les reservations",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/reservation",
-              "host": ["{{baseUrl}}"],
-              "path": ["reservation"]
-            }
-          }
+      "name": "08 - PUT /employe/affecter/1/1",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/employe/affecter/1/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "employe",
+            "affecter",
+            "1",
+            "1"
+          ]
         },
-        {
-          "name": "GET - Obtenir reservation par ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/reservation/getById/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["reservation", "getById", "1"]
-            }
-          }
-        },
-        {
-          "name": "POST - Ajouter une reservation",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-15\",\n  \"statut\": \"EN_ATTENTE\",\n  \"client\": {\n    \"idClient\": 1\n  },\n  \"vehicule\": {\n    \"idVehicule\": 1\n  }\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/reservation",
-              "host": ["{{baseUrl}}"],
-              "path": ["reservation"]
-            }
-          }
-        },
-        {
-          "name": "PUT - Modifier une reservation",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idReservation\": 1,\n  \"dateDebut\": \"2026-10-05\",\n  \"dateFin\": \"2026-10-10\",\n  \"statut\": \"CONFIRMEE\",\n  \"client\": {\n    \"idClient\": 1\n  },\n  \"vehicule\": {\n    \"idVehicule\": 2\n  }\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/reservation",
-              "host": ["{{baseUrl}}"],
-              "path": ["reservation"]
-            }
-          }
-        },
-        {
-          "name": "DELETE - Supprimer une reservation",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/reservation/delete/2",
-              "host": ["{{baseUrl}}"],
-              "path": ["reservation", "delete", "2"]
-            }
-          }
-        }
-      ]
+        "description": "La réponse montre l'agence 1. En base : employe.agence_id_agence = 1."
+      }
     },
     {
-      "name": "9. Vehicule",
-      "item": [
-        {
-          "name": "GET - Lister tous les vehicules",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/vehicule",
-              "host": ["{{baseUrl}}"],
-              "path": ["vehicule"]
+      "name": "09 - PUT /employe/desaffecter/1",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/employe/desaffecter/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "employe",
+            "desaffecter",
+            "1"
+          ]
+        },
+        "description": "agence repasse à null."
+      }
+    },
+    {
+      "name": "10 - POST /equipement",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"libelle\": \"GPS\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
           }
         },
-        {
-          "name": "GET - Obtenir vehicule par ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/vehicule/getById/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["vehicule", "getById", "1"]
+        "url": {
+          "raw": "{{baseUrl}}/equipement",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "equipement"
+          ]
+        },
+        "description": "Équipement 1."
+      }
+    },
+    {
+      "name": "11 - POST /equipement",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"libelle\": \"Siège bébé\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
           }
         },
-        {
-          "name": "POST - Ajouter un vehicule",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"immatriculation\": \"255-TN-7788\",\n  \"marque\": \"Volkswagen\",\n  \"modele\": \"Golf 8\",\n  \"categorie\": \"BERLINE\",\n  \"tarifJournalier\": 160.00,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": 1\n  }\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/vehicule",
-              "host": ["{{baseUrl}}"],
-              "path": ["vehicule"]
+        "url": {
+          "raw": "{{baseUrl}}/equipement",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "equipement"
+          ]
+        },
+        "description": "Équipement 2."
+      }
+    },
+    {
+      "name": "12 - PUT /vehicule/affecterEquipement/1/1",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vehicule/affecterEquipement/1/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicule",
+            "affecterEquipement",
+            "1",
+            "1"
+          ]
+        },
+        "description": "Réponse : equipements = [GPS]. En base : ligne (1, 1) dans equipement_vehicules."
+      }
+    },
+    {
+      "name": "13 - PUT /vehicule/affecterEquipement/1/2",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vehicule/affecterEquipement/1/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicule",
+            "affecterEquipement",
+            "1",
+            "2"
+          ]
+        },
+        "description": "equipements = [GPS, Siège bébé]."
+      }
+    },
+    {
+      "name": "14 - PUT /vehicule/desaffecterEquipement/1/2",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vehicule/desaffecterEquipement/1/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicule",
+            "desaffecterEquipement",
+            "1",
+            "2"
+          ]
+        },
+        "description": "equipements = [GPS] : la ligne (2, 1) est retirée de la table de jointure."
+      }
+    },
+    {
+      "name": "15 - POST /client",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Ines\",\n  \"email\": \"ines.trabelsi@exemple.tn\",\n  \"telephone\": \"22000000\",\n  \"numPermis\": \"P-12345\",\n  \"dateInscription\": \"2026-11-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
           }
         },
-        {
-          "name": "PUT - Modifier un vehicule",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"idVehicule\": 1,\n  \"immatriculation\": \"230-TN-1024\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio 5 Evolution\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 105.00,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": 1\n  }\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/vehicule",
-              "host": ["{{baseUrl}}"],
-              "path": ["vehicule"]
+        "url": {
+          "raw": "{{baseUrl}}/client",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "client"
+          ]
+        },
+        "description": "Client 1. Les dates s'écrivent AAAA-MM-JJ."
+      }
+    },
+    {
+      "name": "16 - POST /reservation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateDebut\": \"2026-12-01\",\n  \"dateFin\": \"2026-12-05\",\n  \"statut\": \"EN_ATTENTE\",\n  \"client\": {\n    \"idClient\": 1\n  },\n  \"vehicule\": {\n    \"idVehicule\": 1\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
           }
         },
-        {
-          "name": "DELETE - Supprimer un vehicule",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/vehicule/delete/4",
-              "host": ["{{baseUrl}}"],
-              "path": ["vehicule", "delete", "4"]
+        "url": {
+          "raw": "{{baseUrl}}/reservation",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservation"
+          ]
+        },
+        "description": "Réservation 1. La réponse montre le client et le véhicule avec seulement l'id : c'est l'objet envoyé, normal."
+      }
+    },
+    {
+      "name": "17 - GET /reservation",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservation",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservation"
+          ]
+        },
+        "description": "Affiche la réservation avec le client et le véhicule complets."
+      }
+    },
+    {
+      "name": "18 - POST /contrat",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateSignature\": \"2026-11-29\",\n  \"montantTotal\": 400,\n  \"valide\": true,\n  \"reservation\": {\n    \"idReservation\": 1\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
           }
         },
-        {
-          "name": "PUT - Scenario 3: Affecter equipement (Siege Bebe) a vehicule",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/vehicule/affecter-equipement/1/3",
-              "host": ["{{baseUrl}}"],
-              "path": ["vehicule", "affecter-equipement", "1", "3"]
+        "url": {
+          "raw": "{{baseUrl}}/contrat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "contrat"
+          ]
+        },
+        "description": "Contrat 1 lié à la réservation 1 (OneToOne)."
+      }
+    },
+    {
+      "name": "19 - POST /paiement",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"montant\": 200,\n  \"datePaiement\": \"2026-11-29\",\n  \"modePaiement\": \"CARTE\",\n  \"contrat\": {\n    \"idContrat\": 1\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
           }
         },
-        {
-          "name": "PUT - Scenario 3: Desaffecter equipement (Siege Bebe) du vehicule",
-          "request": {
-            "method": "PUT",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/vehicule/desaffecter-equipement/1/3",
-              "host": ["{{baseUrl}}"],
-              "path": ["vehicule", "desaffecter-equipement", "1", "3"]
+        "url": {
+          "raw": "{{baseUrl}}/paiement",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "paiement"
+          ]
+        },
+        "description": "Paiement 1 lié au contrat 1. Le contrat s'affiche avec des null : c'est l'objet envoyé (GET /paiement le montre complet)."
+      }
+    },
+    {
+      "name": "20 - POST /maintenance",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateDebut\": \"2026-12-10\",\n  \"dateFin\": \"2026-12-12\",\n  \"description\": \"Vidange\",\n  \"vehicule\": {\n    \"idVehicule\": 1\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
           }
-        }
-      ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/maintenance",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "maintenance"
+          ]
+        },
+        "description": "Maintenance 1 sur le véhicule 1. Même remarque : GET /maintenance montre le véhicule complet."
+      }
+    },
+    {
+      "name": "21 - DELETE /equipement/delete/2",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/equipement/delete/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "equipement",
+            "delete",
+            "2"
+          ]
+        },
+        "description": "L'équipement 2 n'est plus lié à rien, la suppression passe."
+      }
+    },
+    {
+      "name": "22 - PUT /employe/affecter/999/1",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/employe/affecter/999/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "employe",
+            "affecter",
+            "999",
+            "1"
+          ]
+        },
+        "description": "Employé inexistant → RuntimeException « Employe introuvable ». Montrer les 3 lignes d'ExceptionHandlingAspect dans la console."
+      }
     }
   ]
 }
