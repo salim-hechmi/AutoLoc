@@ -2,7 +2,7 @@
   "info": {
     "name": "AutoLoc - démo",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Scénario de démo, à jouer dans l'ordre sur une base vide. Base URL : {{baseUrl}}"
+    "description": "Scénario de démo AutoLoc : 22 requêtes à jouer dans l'ordre sur une base vide (Runner). Base URL : {{baseUrl}}"
   },
   "variable": [
     {
@@ -13,6 +13,18 @@
   "item": [
     {
       "name": "01 - POST /agence",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -44,6 +56,18 @@
     },
     {
       "name": "02 - GET /agence",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [],
@@ -61,6 +85,18 @@
     },
     {
       "name": "03 - PUT /agence",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "PUT",
         "header": [
@@ -92,6 +128,18 @@
     },
     {
       "name": "04 - GET /agence/getById/1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [],
@@ -111,6 +159,18 @@
     },
     {
       "name": "05 - POST /vehicule",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -142,6 +202,18 @@
     },
     {
       "name": "06 - POST /agence/ajouterAgenceEtAffecterVehicules",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -174,6 +246,18 @@
     },
     {
       "name": "07 - POST /employe",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -205,6 +289,18 @@
     },
     {
       "name": "08 - PUT /employe/affecter/1/1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "PUT",
         "header": [],
@@ -225,6 +321,18 @@
     },
     {
       "name": "09 - PUT /employe/desaffecter/1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "PUT",
         "header": [],
@@ -244,6 +352,18 @@
     },
     {
       "name": "10 - POST /equipement",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -275,6 +395,18 @@
     },
     {
       "name": "11 - POST /equipement",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -306,6 +438,18 @@
     },
     {
       "name": "12 - PUT /vehicule/affecterEquipement/1/1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "PUT",
         "header": [],
@@ -326,6 +470,18 @@
     },
     {
       "name": "13 - PUT /vehicule/affecterEquipement/1/2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "PUT",
         "header": [],
@@ -346,6 +502,18 @@
     },
     {
       "name": "14 - PUT /vehicule/desaffecterEquipement/1/2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "PUT",
         "header": [],
@@ -366,6 +534,18 @@
     },
     {
       "name": "15 - POST /client",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -397,6 +577,18 @@
     },
     {
       "name": "16 - POST /reservation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -428,6 +620,18 @@
     },
     {
       "name": "17 - GET /reservation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [],
@@ -445,6 +649,18 @@
     },
     {
       "name": "18 - POST /contrat",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -476,6 +692,18 @@
     },
     {
       "name": "19 - POST /paiement",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -507,6 +735,18 @@
     },
     {
       "name": "20 - POST /maintenance",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -538,6 +778,18 @@
     },
     {
       "name": "21 - DELETE /equipement/delete/2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "DELETE",
         "header": [],
@@ -557,6 +809,17 @@
     },
     {
       "name": "22 - PUT /employe/affecter/999/1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500 attendu : employé introuvable (démo AOP)\", () => pm.response.to.have.status(500));"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "PUT",
         "header": [],
