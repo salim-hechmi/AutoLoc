@@ -33,4 +33,16 @@ public class ReservationController {
     public void deleteReservation(@PathVariable Long idReservation) {
         reservationService.supprimerReservation(idReservation);
     }
+
+    // Atelier JPQL : réservations effectuées par un client
+    @GetMapping("/getReservationsByClient/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+
+    // Atelier JPQL : nombre de réservations de chaque client -> [idClient, nom, prenom, nombre]
+    @GetMapping("/countReservationsByClient")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
+    }
 }

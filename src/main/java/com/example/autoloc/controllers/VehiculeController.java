@@ -46,4 +46,16 @@ public class VehiculeController {
 
         return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
     }
+
+    // Atelier JPQL : véhicules d'une agence donnée
+    @GetMapping("/getVehiculesByAgence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    // Atelier JPQL : nombre de véhicules de chaque agence -> [idAgence, nom, nombre]
+    @GetMapping("/countVehiculesByAgence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
+    }
 }

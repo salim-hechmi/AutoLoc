@@ -2,7 +2,7 @@
   "info": {
     "name": "AutoLoc - démo",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Scénario de démo AutoLoc : 22 requêtes à jouer dans l'ordre sur une base vide (Runner). Base URL : {{baseUrl}}"
+    "description": "Scénario de démo AutoLoc : 26 requêtes à jouer dans l'ordre sur une base vide (Runner). Base URL : {{baseUrl}}"
   },
   "variable": [
     {
@@ -836,6 +836,133 @@
           ]
         },
         "description": "Employé inexistant → RuntimeException « Employe introuvable ». Montrer les 3 lignes d'ExceptionHandlingAspect dans la console."
+      }
+    },
+    {
+      "name": "23 - GET /vehicule/getVehiculesByAgence/2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"2 véhicules dans l'agence 2\", () => pm.expect(pm.response.json()).to.have.lengthOf(2));",
+              "pm.test(\"Tous appartiennent à l'agence 2\", () => pm.response.json().forEach(v => pm.expect(v.agence.idAgence).to.eql(2)));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vehicule/getVehiculesByAgence/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicule",
+            "getVehiculesByAgence",
+            "2"
+          ]
+        },
+        "description": "JPQL 1 : véhicules de l'agence 2 (Renault et Kia)."
+      }
+    },
+    {
+      "name": "24 - GET /vehicule/countVehiculesByAgence",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Agence 1 : 0 véhicule, agence 2 : 2 véhicules\", () => { const r = pm.response.json(); pm.expect(r.find(l => l[0] === 1)[2]).to.eql(0); pm.expect(r.find(l => l[0] === 2)[2]).to.eql(2); });",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/vehicule/countVehiculesByAgence",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "vehicule",
+            "countVehiculesByAgence"
+          ]
+        },
+        "description": "JPQL 3 : [idAgence, nom, nombre]. L'agence 1 apparaît avec 0 grâce au LEFT JOIN."
+      }
+    },
+    {
+      "name": "25 - GET /reservation/getReservationsByClient/1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"1 réservation pour le client 1\", () => { const r = pm.response.json(); pm.expect(r).to.have.lengthOf(1); pm.expect(r[0].client.idClient).to.eql(1); });",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservation/getReservationsByClient/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservation",
+            "getReservationsByClient",
+            "1"
+          ]
+        },
+        "description": "JPQL 2 : réservations du client 1."
+      }
+    },
+    {
+      "name": "26 - GET /reservation/countReservationsByClient",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Client 1 : 1 réservation\", () => pm.expect(pm.response.json().find(l => l[0] === 1)[3]).to.eql(1));",
+              "pm.test(\"Réponse courte (pas de JSON en boucle)\", () => pm.expect(pm.response.responseSize).to.be.below(5000));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/reservation/countReservationsByClient",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "reservation",
+            "countReservationsByClient"
+          ]
+        },
+        "description": "JPQL 4 : [idClient, nom, prenom, nombre]."
       }
     }
   ]

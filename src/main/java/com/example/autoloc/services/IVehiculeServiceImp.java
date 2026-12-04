@@ -43,6 +43,18 @@ public class IVehiculeServiceImp implements IVehiculeService {
         vehiculeRepository.deleteById(idVehicule);
     }
 
+    // Atelier JPQL : véhicules appartenant à une agence donnée
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    // Atelier JPQL : nombre de véhicules de chaque agence
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
+
     @Override
     @Transactional
     public Vehicule affecterEquipement(Long idVehicule, Long idEquipement) {

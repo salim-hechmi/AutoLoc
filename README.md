@@ -42,3 +42,16 @@ Routes spécifiques :
 - `POST /agence/ajouterAgenceEtAffecterVehicules`
 - `PUT /employe/affecter/{idEmploye}/{idAgence}` et `PUT /employe/desaffecter/{idEmploye}`
 - `PUT /vehicule/affecterEquipement/{idVehicule}/{idEquipement}` et `PUT /vehicule/desaffecterEquipement/{idVehicule}/{idEquipement}`
+
+## Atelier JPQL
+
+Requêtes écrites avec `@Query` dans les repositories, exposées par les services et les contrôleurs :
+
+| Besoin | Méthode | Route |
+|---|---|---|
+| Véhicules d'une agence | `List<Vehicule> getVehiculesByAgence(Long idAgence)` | `GET /vehicule/getVehiculesByAgence/{idAgence}` |
+| Réservations d'un client | `List<Reservation> getReservationsByClient(Long idClient)` | `GET /reservation/getReservationsByClient/{idClient}` |
+| Nombre de véhicules par agence | `List<Object[]> countVehiculesByAgence()` → `[idAgence, nom, nombre]` | `GET /vehicule/countVehiculesByAgence` |
+| Nombre de réservations par client | `List<Object[]> countReservationsByClient()` → `[idClient, nom, prenom, nombre]` | `GET /reservation/countReservationsByClient` |
+
+Les deux comptages partent de l'agence (ou du client) avec un `LEFT JOIN`, pour afficher aussi ceux qui ont 0 véhicule (ou 0 réservation).

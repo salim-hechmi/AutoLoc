@@ -43,6 +43,10 @@
       <tr><td>PUT</td><td><code>/employe/desaffecter/{idEmploye}</code></td><td>Retirer un employé de son agence</td></tr>
       <tr><td>PUT</td><td><code>/vehicule/affecterEquipement/{idVehicule}/{idEquipement}</code></td><td>Ajouter un équipement à un véhicule</td></tr>
       <tr><td>PUT</td><td><code>/vehicule/desaffecterEquipement/{idVehicule}/{idEquipement}</code></td><td>Retirer un équipement d'un véhicule</td></tr>
+      <tr><td>GET</td><td><a href="/vehicule/getVehiculesByAgence/2"><code>/vehicule/getVehiculesByAgence/{idAgence}</code></a></td><td>JPQL : véhicules d'une agence</td></tr>
+      <tr><td>GET</td><td><a href="/vehicule/countVehiculesByAgence"><code>/vehicule/countVehiculesByAgence</code></a></td><td>JPQL : nombre de véhicules par agence</td></tr>
+      <tr><td>GET</td><td><a href="/reservation/getReservationsByClient/1"><code>/reservation/getReservationsByClient/{idClient}</code></a></td><td>JPQL : réservations d'un client</td></tr>
+      <tr><td>GET</td><td><a href="/reservation/countReservationsByClient"><code>/reservation/countReservationsByClient</code></a></td><td>JPQL : nombre de réservations par client</td></tr>
     </tbody>
   </table>
 </main>
