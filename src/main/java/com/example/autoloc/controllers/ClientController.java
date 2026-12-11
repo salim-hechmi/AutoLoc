@@ -1,4 +1,6 @@
 package com.example.autoloc.controllers;
+import com.example.autoloc.dto.ClientRequestDto;
+import com.example.autoloc.dto.ClientResponseDto;
 import com.example.autoloc.entities.Client;
 import com.example.autoloc.services.IClientService;
 import lombok.AllArgsConstructor;
@@ -9,20 +11,23 @@ import java.util.List;
 @RequestMapping("/client")
 public class ClientController {
     private final IClientService clientService;
+
+    // Ajout : reçoit un ClientRequestDto, renvoie un ClientResponseDto
     @PostMapping
-    public Client ajouterClient(@RequestBody Client client) {
-        return clientService.ajouterClient(client);
+    public ClientResponseDto ajouterClient(@RequestBody ClientRequestDto clientRequestDto) {
+        return clientService.ajouterClient(clientRequestDto);
     }
     @PutMapping
     public Client modifierClient(@RequestBody Client client) {
         return clientService.modifierClient(client);
     }
     @GetMapping
-    public List<Client> getall() {
+    public List<ClientResponseDto> getall() {
         return clientService.consulterClients();
     }
+    // Consultation par identifiant : renvoie un ClientResponseDto
     @GetMapping("/getById/{idClient}")
-    public Client getClientById(@PathVariable Long idClient) {
+    public ClientResponseDto getClientById(@PathVariable Long idClient) {
         return clientService.consulterClient(idClient);
     }
     @DeleteMapping("/delete/{idClient}")
